@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настюша</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: #fff5f7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.15);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            border-top: 5px solid #ff69b4;
+        }
+        
+        .name {
+            color: #ff1493;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+        
+        .message {
+            color: #555;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .love-btn {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            font-family: 'Georgia', serif;
+        }
+        
+        .love-btn:hover {
+            background: #ff1493;
+            transform: scale(1.05);
+        }
+        
+        .hidden-message {
+            color: #ff1493;
+            font-size: 1.5rem;
+            min-height: 30px;
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .hearts {
+            margin-top: 25px;
+            min-height: 40px;
+        }
+        
+        .heart {
+            color: #ff69b4;
+            font-size: 1.5rem;
+            margin: 0 5px;
+            opacity: 0;
+            display: inline-block;
+            transition: opacity 0.3s;
+        }
+        
+        .wish {
+            background: #fffafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.5;
+            border-left: 3px solid #ffb6c1;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 class="name">Настюша</h1>
+        <p class="message">Ты делаешь каждый мой день особенным</p>
+        
+        <button class="love-btn" id="loveBtn">Нажми меня</button>
+        
+        <div class="hidden-message" id="hiddenMessage"></div>
+        
+        <div class="hearts" id="heartsContainer"></div>
+        
+        <div class="wish">
+            Очень сильно тебя люблю
+        </div>
+    </div>
+
+    <script>
+        const loveBtn = document.getElementById('loveBtn');
+        const hiddenMessage = document.getElementById('hiddenMessage');
+        const heartsContainer = document.getElementById('heartsContainer');
+        
+        const messages = [
+            "Люблю тебя!",
+            "Ты самая лучшая!",
+            "Моя любимая",
+            "Скучаю по тебе",
+            "Ты моя маленькая",
+            "Целую ❤️"
+        ];
+        
+        let clickCount = 0;
+        
+        loveBtn.addEventListener('click', function() {
+            // Меняем текст на кнопке
+            loveBtn.textContent = ['Ещё раз', 'И ещё', 'И ещё раз', 'Снова'][clickCount % 4] || 'Снова';
+            
+            // Показываем случайное сообщение
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            hiddenMessage.textContent = randomMessage;
+            hiddenMessage.style.opacity = '1';
+            
+            // Создаем сердечко
+            const heart = document.createElement('span');
+            heart.className = 'heart';
+            heart.textContent = '❤';
+            heartsContainer.appendChild(heart);
+            
+            // Делаем сердечко видимым с задержкой
+            setTimeout(() => {
+                heart.style.opacity = '1';
+            }, 10);
+            
+            // Анимация кнопки
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 150);
+            
+            clickCount++;
+            
+            // Скрываем сообщение через 3 секунды
+            setTimeout(() => {
+                hiddenMessage.style.opacity = '0';
+            }, 3000);
+            
+            // Ограничиваем количество сердечек
+            if (heartsContainer.children.length > 8) {
+                heartsContainer.removeChild(heartsContainer.children[0]);
+            }
+        });
+        
+        // Показываем первое сообщение при загрузке
+        setTimeout(() => {
+            hiddenMessage.textContent = "Ты замечательная!";
+            hiddenMessage.style.opacity = '1';
+            
+            setTimeout(() => {
+                hiddenMessage.style.opacity = '0';
+            }, 3000);
+        }, 1000);
+    </script>
+</body>
+</html>
